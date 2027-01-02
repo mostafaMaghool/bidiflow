@@ -826,3 +826,108 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── AI SDK useChat Example (/ai-sdk) ── */
+.bf-chat-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow-hero);
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.bf-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 220px;
+  margin-block-end: 16px;
+}
+
+.bf-chat-empty {
+  text-align: center;
+  color: var(--muted);
+  margin-block: auto;
+}
+
+.bf-chat-message {
+  margin: 0;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: var(--radius-md);
+  max-width: 88%;
+  overflow-wrap: break-word;
+}
+
+.bf-chat-message-user {
+  align-self: flex-end;
+  background-color: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  color: var(--navy);
+  text-align: start;
+}
+
+.bf-chat-message-assistant {
+  align-self: flex-start;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-inline-start: 4px solid var(--emerald);
+}
+
+.bf-chat-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.bf-chat-error {
+  margin: 0;
+  color: var(--rose);
+  background-color: var(--rose-soft);
+  border: 1px solid var(--rose-border);
+  border-radius: var(--radius-md);
+  padding-block: 10px;
+  padding-inline: 14px;
+}
+
+.bf-chat-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 16px;
+}
+
+.bf-chat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.bf-chat-input {
+  flex: 1;
+  min-width: 200px;
+  padding-block: 10px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--slate-text);
+  font-family: inherit;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.bf-chat-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(6, 96, 182, 0.12);
+}
+
+.bf-chat-form .bf-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

@@ -248,6 +248,7 @@ export default function PlaygroundPage() {
           </a>
           <div className="bf-nav-links">
             <a href="#playground">Playground</a>
+            <a href="/ai-sdk">AI SDK</a>
             <a href="#features">Features</a>
             <a href="https://github.com/mostafaMaghool/bidiflow" target="_blank" rel="noreferrer">
               GitHub

@@ -96,6 +96,39 @@ export function ChatMessage({ text }: { text: string }) {
 }
 ```
 
+### 4. Vercel AI SDK (`useChat`)
+
+Join the streamed `text` parts of each assistant message and render them with `BidiMarkdown`:
+
+```tsx
+'use client';
+
+import { useChat } from '@ai-sdk/react';
+import { BidiMarkdown, useBidiStream } from '@bidiflow/react';
+
+function AssistantMessage({ text }: { text: string }) {
+  const normalized = useBidiStream(text, { baseDirection: 'auto' });
+  return <BidiMarkdown content={normalized.text} direction={normalized.direction} />;
+}
+
+export function Chat() {
+  const { messages } = useChat();
+  return messages.map((message) => {
+    const text = message.parts
+      .filter((part) => part.type === 'text')
+      .map((part) => part.text)
+      .join('');
+    return message.role === 'assistant' ? (
+      <AssistantMessage key={message.id} text={text} />
+    ) : (
+      <p key={message.id} dir="auto">{text}</p>
+    );
+  });
+}
+```
+
+A runnable version lives in the playground at `/ai-sdk` (synthetic Arabic stream, no API key), and [apps/playground/AI_SDK.md](./apps/playground/AI_SDK.md) has the full App Router guide, including the `/api/chat` route.
+
 ## Architecture
 
 ```text
