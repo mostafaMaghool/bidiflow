@@ -2,7 +2,23 @@
 
 Use `useChat` to send chat messages and `BidiMarkdown` to render streamed assistant text. This standalone Next.js App Router demo returns two fixed Persian text chunks from `/api/chat` and requires no provider or API key.
 
-## Set up the demo
+## Run the example in this playground
+
+The same wiring also runs inside this app, with an Arabic demo reply:
+
+```bash
+npm install
+npm run dev:playground
+```
+
+Open `http://localhost:3000/ai-sdk` and send a message (or use the suggested prompt). The relevant files are:
+
+- `src/app/ai-sdk/page.tsx` — `useChat` from `@ai-sdk/react`; assistant text parts are joined, normalized with `useBidiStream`, and rendered with `BidiMarkdown` from `@bidiflow/react`.
+- `src/app/api/chat/route.ts` — streams fixed Arabic chunks (inline code, a URL, a version number, and a Markdown table) with `createUIMessageStream`, so no provider or API key is required. Replace its body with `streamText(...)` and return `result.toUIMessageStreamResponse()` to use a real model; the client does not change.
+
+The playground pins the AI SDK v6 line (`ai` + `@ai-sdk/react` v3), which supports the repository's Node.js >= 18 baseline.
+
+## Set up the standalone demo
 
 Run the following PowerShell commands from your BidiFlow checkout. Build and pack the local workspaces so the demo can install both packages from tarballs.
 
@@ -18,7 +34,7 @@ npm pack ./packages/react --pack-destination $demo
 
 Set-Location $demo
 npm init --yes
-npm install next@15.5.31 react@18.3.1 react-dom@18.3.1 ai@6.0.354 @ai-sdk/react@3.0.357 ./bidiflow-core-0.1.0.tgz ./bidiflow-react-0.1.0.tgz
+npm install next@15.5.31 react@18.3.1 react-dom@18.3.1 ai@6.0.354 @ai-sdk/react@3.0.357 ./bidiflow-core-0.2.0.tgz ./bidiflow-react-0.2.0.tgz
 npm install --save-dev typescript@5.9.3 @types/react@18.3.33 @types/node@20.19.43
 New-Item -ItemType Directory -Path app/api/chat | Out-Null
 ```
